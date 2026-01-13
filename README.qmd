@@ -1,7 +1,9 @@
 ---
 title: "Activity 3: Data visualization: fundamentals of ggplot"
-subtitle: Jan. 12th, 2026, Calvin Munson
-format: markdown_github
+subtitle: "Jan 12 2026 Tyler Beaman and Leah Weimbs Assignment"
+format:
+  pdf: default
+  gfm: default
 editor: visual
 ---
 
@@ -64,7 +66,8 @@ Great! It looks like we have a dataframe with 7 columns of data. This dataset is
 Dataframes can be very large and have many columns; it is sometimes useful to be able to concisely see all of the column names of a dataframe. Just like with the `head()` function earlier, use the `colnames()` function to retrieve and look at a vector of all of the column names of this dataframe.
 
 ```{r q1}
-
+head(ci_np)
+colnames(ci_np)
 ```
 
 ## Graphing basics
@@ -116,6 +119,8 @@ ggplot(data = ci_np, mapping = aes(x = year, y = visitors)) +
 Replicate the same graph, but this time with a line graph.
 
 ```{r}
+ggplot(data = ci_np, mapping = aes(x = year, y = visitors)) + 
+  geom_line()
 
 ```
 
@@ -199,6 +204,7 @@ ggplot(ci_np, aes(x = year, y = visitors)) +
 Let's go back to the lineplot. Create the lineplot, but this time, with a dashed linetype and a different colored line.
 
 ```{r}
+ggplot(data = ci_np, mapping = aes(x = year, y = visitors)) + geom_line(linetype = 2,color = "red")
 
 ```
 
@@ -260,6 +266,8 @@ It seems immediately clear that some of the stretches of points belong to separa
 Duplicate the scatterplot from above, but make the color of points vary with the park name.
 
 ```{r include = TRUE}
+ggplot(data = ca_np, mapping = aes(x = year, y = visitors, color=park_name)) +
+  geom_point()
 
 
 ```
@@ -298,11 +306,21 @@ In this next part of the activity, you will take what you have learned - from re
 
 Explore this dataset a little bit and then write a research question that you would like to answer.
 
+RQ= How does the harvest of different abalone species change over time?
+
 ### Q7 Make a graph to answer your question
 
 Use what you have learned to make a graph to answer that question. Try and add a personal twist to the graph (but no stress - the next activity will be all about customizing graphs and making them prettier/more readable!).
 
 After you have made a graph, write 1) a sentence or two about what you have learned from the graph and 2) a follow-up research question (is there additional data that you might want to acquire for your follow-up question?).
+
+1.  In general overtime, the harvesting of all species has decreased, with the harvest of black abalone specifically decreasing by almost 1 million within the first year.
+2.  Why did the harvesting of Black Abalone fall off so much after the first two years? I think it would be good to have additional information of the number of individuals in the population.
+
+```{r}
+ggplot(data=abalone_landings.csv, mapping = aes(x=Year, y=Abalone_Landings_lbs, color=Abalone_Species))+geom_point()
+ggsave("Abalone_Landings.pdf")
+```
 
 ### Q8 Export the graph
 
